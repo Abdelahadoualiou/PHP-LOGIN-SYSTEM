@@ -5,6 +5,8 @@ session_start();
 require '../../assets/includes/auth_functions.php';
 require '../../assets/includes/datacheck.php';
 require '../../assets/includes/security_functions.php';
+// ensure DB connection is loaded; use __DIR__ to resolve path reliably
+require_once __DIR__ . '/../../assets/setup/db.inc.php';
 
 check_logged_out();
 
@@ -41,7 +43,10 @@ else {
     }
 
     
-    require '../../assets/setup/db.inc.php';
+    // DB already required above; ensure $conn exists
+    if (!isset($conn)) {
+        require_once __DIR__ . '/../../assets/setup/db.inc.php';
+    }
 
     $username = $_POST['username'];
     $password = $_POST['password'];
